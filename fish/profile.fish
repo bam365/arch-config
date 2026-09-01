@@ -19,7 +19,7 @@ set -gx EDITOR "nvim"
 # Opam
 test -r $HOME/.opam/opam-init/init.fish && . $HOME/.opam/opam-init/init.fish > /dev/null 2> /dev/null || true
 
-# Initialize FNM
-if type -q fnm
-    fnm env --use-on-cd --shell fish | source
-end
+set -q GHCUP_INSTALL_BASE_PREFIX[1]; or set GHCUP_INSTALL_BASE_PREFIX $HOME ; set -gx PATH $HOME/.cabal/bin /home/blake/.ghcup/bin $PATH # ghcup-env
+
+
+test -r $HOME/.config/fish/conf.d/mise.fish && source $HOME/.config/fish/conf.d/mise.fish

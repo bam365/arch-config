@@ -9,6 +9,11 @@
 
 prefer-no-csd
 
+environment {
+    QT_QPA_PLATFORM "wayland"
+    XCURSOR_SIZE "24"
+}
+
 hotkey-overlay {
     skip-at-startup
 }
@@ -22,7 +27,7 @@ workspace "ply" {
 workspace "web" {
 }
 
-spawn-sh-at-startup "qs -c noctalia-shell"
+spawn-sh-at-startup "noctalia"
 
 input {
     keyboard {
@@ -44,7 +49,7 @@ input {
         // dwt
         // dwtp
         // drag-lock
-        natural-scroll
+        //natural-scroll
         // accel-speed 0.2
         // accel-profile "flat"
         // scroll-method "two-finger"
@@ -113,7 +118,7 @@ output "DP-2" {
     // automatically.
 }
 
-/-output "eDP-1" {
+output "eDP-1" {
     // Uncomment this line to disable this output.
     // off
 
@@ -123,10 +128,11 @@ output "DP-2" {
     // for the resolution.
     // If the mode is omitted altogether or is invalid, niri will pick one automatically.
     // Run `niri msg outputs` while inside a niri instance to list all outputs and their modes.
-    mode "1920x1080@120.030"
+
+    mode "1920x1200@60"
 
     // You can use integer or fractional scale, for example use 1.5 for 150% scale.
-    scale 2
+    scale 1.15
 
     // Transform allows to rotate the output counter-clockwise, valid values are:
     // normal, 90, 180, 270, flipped, flipped-90, flipped-180 and flipped-270.
@@ -141,7 +147,7 @@ output "DP-2" {
     // so to put another output directly adjacent to it on the right, set its x to 1920.
     // If the position is unset or results in an overlap, the output is instead placed
     // automatically.
-    position x=1280 y=0
+    //position x=1280 y=0
 }
 
 // Settings that influence how windows are positioned and sized.
@@ -209,6 +215,7 @@ layout {
 
         // Color of the ring on the active monitor.
         active-color "#fa6b34"
+        //active-color "#00ff00"
 
         // Color of the ring on inactive monitors.
         inactive-color "#505050"
@@ -364,6 +371,11 @@ window-rule {
     open-floating true
 }
 
+window-rule {
+    match app-id="firefox"
+    clip-to-geometry true
+}
+
 // Example: block out two password managers from screen capture.
 // (This example rule is commented out with a "/-" in front.)
 /-window-rule {
@@ -416,6 +428,10 @@ binds {
     XF86AudioLowerVolume allow-when-locked=true { spawn "wpctl" "set-volume" "@DEFAULT_AUDIO_SINK@" "0.01-"; }
     XF86AudioMute        allow-when-locked=true { spawn "wpctl" "set-mute" "@DEFAULT_AUDIO_SINK@" "toggle"; }
     XF86AudioMicMute     allow-when-locked=true { spawn "wpctl" "set-mute" "@DEFAULT_AUDIO_SOURCE@" "toggle"; }
+
+    // Brightness
+    XF86MonBrightnessUp { spawn "brightnessctl" "s" "5%+"; }
+    XF86MonBrightnessDown { spawn "brightnessctl" "s" "5%-"; }
 
     Mod+Q { close-window; }
 
