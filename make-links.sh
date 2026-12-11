@@ -11,3 +11,4 @@ ln -s $CONFIGDIR/foot .
 ln -s $CONFIGDIR/ags3 .
 ln -s $CONFIGDIR/niri .
 ln -s $CONFIGDIR/noctalia .
+ln -s $CONFIGDIR/ghostty .
