@@ -411,11 +411,11 @@ binds {
     Mod+Shift+Slash { show-hotkey-overlay; }
 
     // Suggested binds for running programs: terminal, app launcher, screen locker.
-    Mod+T { spawn "foot"; }
+    Mod+T { spawn "ghostty"; }
     Mod+D { spawn "fuzzel"; }
     Super+Alt+L { spawn "swaylock"; }
     Mod+P { spawn "wofi" "--show" "run"; }
-    Mod+Return { spawn "foot"; }
+    Mod+Return { spawn "ghostty"; }
     Mod+Alt+F { spawn "firefox" "--new-window" "https://news.ycombinator.com"; }
 
     // You can also use a shell. Do this if you need pipes, multiple commands, etc.
